@@ -1,0 +1,42 @@
+name: StrainJournal
+options:
+  bundleIdPrefix: com.yourname
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  StrainJournal:
+    type: application
+    platform: iOS
+    sources:
+      - path: StrainJournal
+    info:
+      path: StrainJournal/Info.plist
+      properties:
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yourname.strainjournal
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+  StrainJournalTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: StrainJournalTests
+    dependencies:
+      - target: StrainJournal
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+schemes:
+  StrainJournal:
+    build:
+      targets:
+        StrainJournal: all
+        StrainJournalTests: [test]
+    test:
+      targets:
+        - StrainJournalTests
