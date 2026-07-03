@@ -82,15 +82,18 @@ struct TagFlowPicker: View {
         LazyVGrid(columns: columns, alignment: .leading, spacing: 8) {
             ForEach(allEffectTags, id: \.self) { tag in
                 let isSelected = selectedTags.contains(tag)
-                Text(tag)
-                    .font(.footnote)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 6)
-                    .background(isSelected ? Color.accentColor : Color(.secondarySystemBackground), in: Capsule())
-                    .foregroundStyle(isSelected ? .white : .primary)
-                    .onTapGesture {
-                        if isSelected { selectedTags.remove(tag) } else { selectedTags.insert(tag) }
-                    }
+                Button {
+                    if isSelected { selectedTags.remove(tag) } else { selectedTags.insert(tag) }
+                } label: {
+                    Text(tag)
+                        .font(.footnote)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
+                        .background(isSelected ? Color.accentColor : Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 10))
+                        .foregroundStyle(isSelected ? .white : .primary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
             }
         }
         .padding(.vertical, 4)

@@ -46,6 +46,7 @@ struct JournalListView: View {
                     } label: {
                         Image(systemName: "plus")
                     }
+                    .accessibilityLabel("Add entry")
                 }
             }
             .sheet(isPresented: $showingAddEntry) {
@@ -76,24 +77,28 @@ struct EntryRow: View {
     let entry: JournalEntry
 
     var body: some View {
-        HStack {
-            Image(systemName: entry.category.symbolName)
-                .foregroundStyle(.secondary)
-                .frame(width: 28)
-            VStack(alignment: .leading) {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(alignment: .firstTextBaseline) {
+                Image(systemName: entry.category.symbolName)
+                    .foregroundStyle(.secondary)
+                    .dynamicTypeSize(.large)
+                    .accessibilityHidden(true)
                 Text(entry.itemName.isEmpty ? entry.category.rawValue : entry.itemName)
                     .font(.headline)
+            }
+            HStack {
                 Text(entry.date.formatted(date: .abbreviated, time: .shortened))
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                Spacer()
+                Text(entry.method.rawValue)
+                    .font(.caption)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 10))
             }
-            Spacer()
-            Text(entry.method.rawValue)
-                .font(.caption)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 4)
-                .background(.thinMaterial, in: Capsule())
         }
+        .padding(.vertical, 2)
     }
 }
 

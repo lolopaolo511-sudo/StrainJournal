@@ -21,10 +21,8 @@ struct ReferenceDetailView: View {
                             ForEach(item.reportedEffects, id: \.self) { effect in
                                 Text(effect)
                                     .font(.caption)
-                                    .lineLimit(1)
-                                    .minimumScaleFactor(0.85)
                                     .padding(.horizontal, 8).padding(.vertical, 4)
-                                    .background(Color(.secondarySystemBackground), in: Capsule())
+                                    .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 10))
                             }
                         }
                     }

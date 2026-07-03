@@ -67,19 +67,22 @@ struct EffectTagsEditor: View {
         LazyVGrid(columns: columns, alignment: .leading, spacing: 8) {
             ForEach(allEffectTags, id: \.self) { tag in
                 let isSelected = entry.effectTags.contains(tag)
-                Text(tag)
-                    .font(.footnote)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 6)
-                    .background(isSelected ? Color.accentColor : Color(.secondarySystemBackground), in: Capsule())
-                    .foregroundStyle(isSelected ? .white : .primary)
-                    .onTapGesture {
-                        if let idx = entry.effectTags.firstIndex(of: tag) {
-                            entry.effectTags.remove(at: idx)
-                        } else {
-                            entry.effectTags.append(tag)
-                        }
+                Button {
+                    if let idx = entry.effectTags.firstIndex(of: tag) {
+                        entry.effectTags.remove(at: idx)
+                    } else {
+                        entry.effectTags.append(tag)
                     }
+                } label: {
+                    Text(tag)
+                        .font(.footnote)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
+                        .background(isSelected ? Color.accentColor : Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 10))
+                        .foregroundStyle(isSelected ? .white : .primary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
             }
         }
         .padding(.vertical, 4)
