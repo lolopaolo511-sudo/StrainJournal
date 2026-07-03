@@ -2,7 +2,18 @@ import SwiftUI
 
 struct ReferenceLibraryView: View {
     @State private var searchText = ""
-    @State private var filterCategory: SubstanceCategory? = nil
+    @AppStorage("referenceCategoryFilter") private var filterCategoryRaw = ""
+
+    private var filterCategory: SubstanceCategory? {
+        SubstanceCategory(rawValue: filterCategoryRaw)
+    }
+
+    private var filterCategoryBinding: Binding<SubstanceCategory?> {
+        Binding(
+            get: { filterCategory },
+            set: { filterCategoryRaw = $0?.rawValue ?? "" }
+        )
+    }
 
     private var filteredItems: [ReferenceItem] {
         ReferenceLibrary.items.filter { item in
@@ -17,7 +28,7 @@ struct ReferenceLibraryView: View {
     var body: some View {
         NavigationStack {
             List {
-                Picker("Category", selection: $filterCategory) {
+                Picker("Category", selection: filterCategoryBinding) {
                     Text("All").tag(SubstanceCategory?.none)
                     ForEach(SubstanceCategory.allCases) { cat in
                         Text(cat.rawValue).tag(SubstanceCategory?.some(cat))

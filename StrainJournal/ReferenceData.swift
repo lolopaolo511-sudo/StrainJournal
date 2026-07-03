@@ -59,6 +59,24 @@ enum ReferenceLibrary {
             legalNote: "Cannabis laws vary widely by country and U.S. state. Check local regulations before possession, cultivation, or use.",
             safetyNote: nil
         ),
+        ReferenceItem(
+            name: "White Widow",
+            category: .cannabis,
+            subtype: "Balanced hybrid",
+            summary: "A Dutch coffee-shop classic from the 1990s, known for a dense, crystal-frosted appearance and earthy, woody aroma.",
+            reportedEffects: ["Uplifted", "Happy", "Talkative"],
+            legalNote: "Cannabis laws vary widely by country and U.S. state. Check local regulations before possession, cultivation, or use.",
+            safetyNote: nil
+        ),
+        ReferenceItem(
+            name: "Girl Scout Cookies",
+            category: .cannabis,
+            subtype: "Hybrid",
+            summary: "A California-bred cross of OG Kush and Durban Poison, recognized for a sweet, earthy aroma with a hint of mint.",
+            reportedEffects: ["Euphoric", "Relaxed", "Happy"],
+            legalNote: "Cannabis laws vary widely by country and U.S. state. Check local regulations before possession, cultivation, or use.",
+            safetyNote: nil
+        ),
 
         // MARK: - Mushrooms (educational only — see safetyNote / legalNote)
         ReferenceItem(
@@ -96,6 +114,24 @@ enum ReferenceLibrary {
             reportedEffects: [],
             legalNote: "Not a controlled substance — included here purely for safety and identification awareness.",
             safetyNote: "Contains amatoxins, the same toxin family found in death cap mushrooms. Ingestion can cause fatal liver failure."
+        ),
+        ReferenceItem(
+            name: "Psilocybe cyanescens",
+            category: .mushroom,
+            subtype: "Psilocybin-containing species",
+            summary: "Nicknamed the \"Wavy Cap\" for its distinctive rippled cap margin, typically found growing on wood chips and mulch in temperate regions.",
+            reportedEffects: ["Introspective", "Visual effects", "Uplifted"],
+            legalNote: "Psilocybin is a controlled substance in most countries and U.S. states. Confirm your local laws.",
+            safetyNote: "Shares habitat and a similar appearance with several other small brown mushroom species; expert in-person identification is essential."
+        ),
+        ReferenceItem(
+            name: "Chlorophyllum molybdites",
+            category: .mushroom,
+            subtype: "Poisonous — not psychoactive",
+            summary: "One of the most commonly consumed poisonous mushrooms in North America, often mistaken for edible parasol or meadow mushrooms.",
+            reportedEffects: [],
+            legalNote: "Not a controlled substance — included here purely for safety and identification awareness.",
+            safetyNote: "Causes severe gastrointestinal illness. Frequently confused with edible look-alikes by inexperienced foragers."
         )
     ]
 }
