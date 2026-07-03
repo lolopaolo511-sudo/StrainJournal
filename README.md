@@ -13,6 +13,26 @@ open StrainJournal.xcodeproj
 Then in Xcode: set your Team under Signing & Capabilities, pick your
 iPhone or a simulator, and run.
 
+## Installing on your own iPhone (personal device, free Apple ID)
+This project currently targets **personal-device install only** — no
+paid Apple Developer account is set up, so there's no TestFlight or App
+Store distribution yet (see `ROADMAP.md` M7).
+
+1. In Xcode, sign in with your Apple ID under **Xcode > Settings >
+   Accounts** if you haven't already (a free Personal Team works).
+2. Connect your iPhone via USB or Wi-Fi, select it as the run
+   destination in Xcode's device picker, and hit Run.
+3. On first install, the app won't open until you trust the developer
+   certificate: on the iPhone, go to **Settings > General > VPN &
+   Device Management**, tap your Apple ID under "Developer App", and
+   tap **Trust**.
+4. **Free-account builds expire after 7 days** — after that the app
+   stops launching until you rebuild and reinstall from Xcode with your
+   Mac connected. There's no way around this without a paid Apple
+   Developer Program membership ($99/year), which would also unlock
+   TestFlight and (retroactively) real CloudKit sync — see the M6 note
+   in `ROADMAP.md`.
+
 ## Project structure
 - `project.yml` — XcodeGen spec (source of truth for the Xcode project;
   the generated `.xcodeproj` is gitignored)

@@ -19,6 +19,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.yourname.strainjournal
         CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: M3H3896R6X
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
