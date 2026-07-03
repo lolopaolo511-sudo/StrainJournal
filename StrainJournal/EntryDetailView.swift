@@ -3,6 +3,9 @@ import SwiftData
 
 struct EntryDetailView: View {
     @Bindable var entry: JournalEntry
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.dismiss) private var dismiss
+    @State private var showingDeleteConfirmation = false
 
     var body: some View {
         Form {
@@ -32,9 +35,27 @@ struct EntryDetailView: View {
                 TextEditor(text: $entry.notes)
                     .frame(minHeight: 100)
             }
+            Section {
+                Button("Delete Entry", role: .destructive) {
+                    showingDeleteConfirmation = true
+                }
+            }
         }
         .navigationTitle(entry.itemName.isEmpty ? entry.category.rawValue : entry.itemName)
         .navigationBarTitleDisplayMode(.inline)
+        .confirmationDialog(
+            "Delete this entry?",
+            isPresented: $showingDeleteConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button("Delete", role: .destructive) {
+                modelContext.delete(entry)
+                dismiss()
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("This can't be undone.")
+        }
     }
 }
 

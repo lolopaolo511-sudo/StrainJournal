@@ -5,6 +5,8 @@ struct JournalListView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \JournalEntry.date, order: .reverse) private var entries: [JournalEntry]
     @State private var showingAddEntry = false
+    @State private var pendingDeleteEntry: JournalEntry?
+    @State private var showingDeleteConfirmation = false
 
     var body: some View {
         NavigationStack {
@@ -21,8 +23,15 @@ struct JournalListView: View {
                             NavigationLink(value: entry) {
                                 EntryRow(entry: entry)
                             }
+                            .swipeActions(edge: .trailing) {
+                                Button(role: .destructive) {
+                                    pendingDeleteEntry = entry
+                                    showingDeleteConfirmation = true
+                                } label: {
+                                    Label("Delete", systemImage: "trash")
+                                }
+                            }
                         }
-                        .onDelete(perform: deleteEntries)
                     }
                 }
             }
@@ -42,12 +51,23 @@ struct JournalListView: View {
             .sheet(isPresented: $showingAddEntry) {
                 AddEntryView()
             }
-        }
-    }
-
-    private func deleteEntries(at offsets: IndexSet) {
-        for index in offsets {
-            modelContext.delete(entries[index])
+            .confirmationDialog(
+                "Delete this entry?",
+                isPresented: $showingDeleteConfirmation,
+                titleVisibility: .visible
+            ) {
+                Button("Delete", role: .destructive) {
+                    if let entry = pendingDeleteEntry {
+                        modelContext.delete(entry)
+                    }
+                    pendingDeleteEntry = nil
+                }
+                Button("Cancel", role: .cancel) {
+                    pendingDeleteEntry = nil
+                }
+            } message: {
+                Text("This can't be undone.")
+            }
         }
     }
 }
