@@ -2,26 +2,69 @@ import SwiftUI
 import SwiftData
 import Charts
 
+enum InsightsDateRange: String, CaseIterable, Identifiable {
+    case sevenDays = "7d"
+    case thirtyDays = "30d"
+    case ninetyDays = "90d"
+    case allTime = "All"
+
+    var id: String { rawValue }
+
+    var days: Int? {
+        switch self {
+        case .sevenDays: return 7
+        case .thirtyDays: return 30
+        case .ninetyDays: return 90
+        case .allTime: return nil
+        }
+    }
+}
+
 struct StatsView: View {
     @Query private var entries: [JournalEntry]
+    @State private var selectedRange: InsightsDateRange = .allTime
+
+    private var filteredEntries: [JournalEntry] {
+        guard let days = selectedRange.days,
+              let cutoff = Calendar.current.date(byAdding: .day, value: -days, to: .now) else {
+            return entries
+        }
+        return entries.filter { $0.date >= cutoff }
+    }
 
     private var countsByCategory: [(category: String, count: Int)] {
-        Dictionary(grouping: entries, by: { $0.category.rawValue })
+        Dictionary(grouping: filteredEntries, by: { $0.category.rawValue })
             .map { (category: $0.key, count: $0.value.count) }
             .sorted { $0.count > $1.count }
     }
 
     private var moodTrend: [(date: Date, mood: Double)] {
-        let grouped = Dictionary(grouping: entries) { Calendar.current.startOfDay(for: $0.date) }
+        let grouped = Dictionary(grouping: filteredEntries) { Calendar.current.startOfDay(for: $0.date) }
         return grouped
             .map { (date: $0.key, mood: Double($0.value.map(\.moodAfter).reduce(0, +)) / Double($0.value.count)) }
             .sorted { $0.date < $1.date }
     }
 
+    private var mostLoggedItem: (name: String, count: Int)? {
+        let named = filteredEntries.filter { !$0.itemName.trimmingCharacters(in: .whitespaces).isEmpty }
+        guard !named.isEmpty else { return nil }
+        return Dictionary(grouping: named, by: { $0.itemName })
+            .map { (name: $0.key, count: $0.value.count) }
+            .max { $0.count < $1.count }
+    }
+
     var body: some View {
         NavigationStack {
             List {
-                if entries.isEmpty {
+                Picker("Date range", selection: $selectedRange) {
+                    ForEach(InsightsDateRange.allCases) { range in
+                        Text(range.rawValue).tag(range)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .listRowSeparator(.hidden)
+
+                if filteredEntries.isEmpty {
                     ContentUnavailableView(
                         "No data yet",
                         systemImage: "chart.bar",
@@ -43,7 +86,10 @@ struct StatsView: View {
                         .frame(height: 180)
                     }
                     Section {
-                        LabeledContent("Total entries", value: "\(entries.count)")
+                        LabeledContent("Total entries", value: "\(filteredEntries.count)")
+                        if let mostLogged = mostLoggedItem {
+                            LabeledContent("Most logged", value: "\(mostLogged.name) (\(mostLogged.count)×)")
+                        }
                     }
                 }
             }
