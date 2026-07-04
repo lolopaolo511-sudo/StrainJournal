@@ -17,35 +17,41 @@ struct AddEntryView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
-                Section("When") {
-                    DatePicker("Date & time", selection: $date)
-                }
-                Section("What") {
-                    Picker("Category", selection: $category) {
-                        ForEach(SubstanceCategory.allCases) { cat in
-                            Text(cat.rawValue).tag(cat)
-                        }
+            ZStack {
+                PsychedelicBackground()
+
+                Form {
+                    Section("When") {
+                        DatePicker("Date & time", selection: $date)
                     }
-                    TextField("Strain / species (optional)", text: $itemName)
-                    Picker("Method", selection: $method) {
-                        ForEach(ConsumptionMethod.allCases) { m in
-                            Text(m.rawValue).tag(m)
+                    Section("What") {
+                        Picker("Category", selection: $category) {
+                            ForEach(SubstanceCategory.allCases) { cat in
+                                Text(cat.rawValue).tag(cat)
+                            }
                         }
+                        TextField("Strain / species (optional)", text: $itemName)
+                        Picker("Method", selection: $method) {
+                            ForEach(ConsumptionMethod.allCases) { m in
+                                Text(m.rawValue).tag(m)
+                            }
+                        }
+                        TextField("Amount — your own note, e.g. \"small bowl\"", text: $amountText)
                     }
-                    TextField("Amount — your own note, e.g. \"small bowl\"", text: $amountText)
+                    Section("How you felt") {
+                        Stepper("Mood before: \(moodBefore)/5", value: $moodBefore, in: 1...5)
+                        Stepper("Mood after: \(moodAfter)/5", value: $moodAfter, in: 1...5)
+                        TagFlowPicker(selectedTags: $selectedTags)
+                    }
+                    Section("Notes") {
+                        TextEditor(text: $notes)
+                            .frame(minHeight: 100)
+                    }
                 }
-                Section("How you felt") {
-                    Stepper("Mood before: \(moodBefore)/5", value: $moodBefore, in: 1...5)
-                    Stepper("Mood after: \(moodAfter)/5", value: $moodAfter, in: 1...5)
-                    TagFlowPicker(selectedTags: $selectedTags)
-                }
-                Section("Notes") {
-                    TextEditor(text: $notes)
-                        .frame(minHeight: 100)
-                }
+                .scrollContentBackground(.hidden)
             }
             .navigationTitle("New Entry")
+            .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }

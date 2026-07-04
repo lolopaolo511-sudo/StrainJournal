@@ -27,27 +27,40 @@ struct ReferenceLibraryView: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                Picker("Category", selection: filterCategoryBinding) {
-                    Text("All").tag(SubstanceCategory?.none)
-                    ForEach(SubstanceCategory.allCases) { cat in
-                        Text(cat.rawValue).tag(SubstanceCategory?.some(cat))
-                    }
-                }
-                .pickerStyle(.segmented)
-                .listRowSeparator(.hidden)
+            ZStack {
+                PsychedelicBackground()
 
-                ForEach(filteredItems) { item in
-                    NavigationLink(value: item) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(item.name).font(.headline)
-                            Text(item.subtype).font(.caption).foregroundStyle(.secondary)
+                List {
+                    Picker("Category", selection: filterCategoryBinding) {
+                        Text("All").tag(SubstanceCategory?.none)
+                        ForEach(SubstanceCategory.allCases) { cat in
+                            Text(cat.rawValue).tag(SubstanceCategory?.some(cat))
                         }
                     }
+                    .pickerStyle(.segmented)
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
+
+                    ForEach(filteredItems) { item in
+                        NavigationLink(value: item) {
+                            GroovyCard(cornerRadius: 18) {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(item.name).font(.headline)
+                                    Text(item.subtype).font(.caption).foregroundStyle(.secondary)
+                                }
+                                .padding(12)
+                            }
+                        }
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
+                        .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
+                    }
                 }
+                .scrollContentBackground(.hidden)
             }
             .searchable(text: $searchText, prompt: "Search strains & species")
             .navigationTitle("Reference")
+            .toolbarColorScheme(.dark, for: .navigationBar)
             .navigationDestination(for: ReferenceItem.self) { item in
                 ReferenceDetailView(item: item)
             }

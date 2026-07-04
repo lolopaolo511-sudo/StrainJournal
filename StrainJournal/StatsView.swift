@@ -55,45 +55,76 @@ struct StatsView: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                Picker("Date range", selection: $selectedRange) {
-                    ForEach(InsightsDateRange.allCases) { range in
-                        Text(range.rawValue).tag(range)
-                    }
-                }
-                .pickerStyle(.segmented)
-                .listRowSeparator(.hidden)
+            ZStack {
+                PsychedelicBackground()
 
-                if filteredEntries.isEmpty {
-                    ContentUnavailableView(
-                        "No data yet",
-                        systemImage: "chart.bar",
-                        description: Text("Log a few entries to see insights here.")
-                    )
-                } else {
-                    Section("Entries by category") {
-                        Chart(countsByCategory, id: \.category) { item in
-                            BarMark(x: .value("Category", item.category), y: .value("Count", item.count))
+                List {
+                    Picker("Date range", selection: $selectedRange) {
+                        ForEach(InsightsDateRange.allCases) { range in
+                            Text(range.rawValue).tag(range)
                         }
-                        .frame(height: 180)
                     }
-                    Section("Mood trend (after)") {
-                        Chart(moodTrend, id: \.date) { point in
-                            LineMark(x: .value("Date", point.date), y: .value("Mood", point.mood))
-                            PointMark(x: .value("Date", point.date), y: .value("Mood", point.mood))
+                    .pickerStyle(.segmented)
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
+
+                    if filteredEntries.isEmpty {
+                        GroovyCard {
+                            ContentUnavailableView(
+                                "No data yet",
+                                systemImage: "chart.bar",
+                                description: Text("Log a few entries to see insights here.")
+                            )
+                            .padding()
                         }
-                        .chartYScale(domain: 1...5)
-                        .frame(height: 180)
-                    }
-                    Section {
-                        LabeledContent("Total entries", value: "\(filteredEntries.count)")
-                        if let mostLogged = mostLoggedItem {
-                            LabeledContent("Most logged", value: "\(mostLogged.name) (\(mostLogged.count)×)")
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
+                    } else {
+                        Section("Entries by category") {
+                            GroovyCard {
+                                Chart(countsByCategory, id: \.category) { item in
+                                    BarMark(x: .value("Category", item.category), y: .value("Count", item.count))
+                                }
+                                .frame(height: 180)
+                                .padding(12)
+                            }
                         }
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
+
+                        Section("Mood trend (after)") {
+                            GroovyCard {
+                                Chart(moodTrend, id: \.date) { point in
+                                    LineMark(x: .value("Date", point.date), y: .value("Mood", point.mood))
+                                    PointMark(x: .value("Date", point.date), y: .value("Mood", point.mood))
+                                }
+                                .chartYScale(domain: 1...5)
+                                .frame(height: 180)
+                                .padding(12)
+                            }
+                        }
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
+
+                        Section {
+                            GroovyCard {
+                                VStack(spacing: 8) {
+                                    LabeledContent("Total entries", value: "\(filteredEntries.count)")
+                                    if let mostLogged = mostLoggedItem {
+                                        LabeledContent("Most logged", value: "\(mostLogged.name) (\(mostLogged.count)×)")
+                                    }
+                                }
+                                .padding(12)
+                            }
+                        }
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
                     }
                 }
+                .scrollContentBackground(.hidden)
             }
             .navigationTitle("Insights")
+            .toolbarColorScheme(.dark, for: .navigationBar)
         }
     }
 }

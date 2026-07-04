@@ -8,41 +8,47 @@ struct EntryDetailView: View {
     @State private var showingDeleteConfirmation = false
 
     var body: some View {
-        Form {
-            Section("When") {
-                DatePicker("Date & time", selection: $entry.date)
-            }
-            Section("What") {
-                Picker("Category", selection: $entry.category) {
-                    ForEach(SubstanceCategory.allCases) { cat in
-                        Text(cat.rawValue).tag(cat)
+        ZStack {
+            PsychedelicBackground()
+
+            Form {
+                Section("When") {
+                    DatePicker("Date & time", selection: $entry.date)
+                }
+                Section("What") {
+                    Picker("Category", selection: $entry.category) {
+                        ForEach(SubstanceCategory.allCases) { cat in
+                            Text(cat.rawValue).tag(cat)
+                        }
+                    }
+                    TextField("Strain / species", text: $entry.itemName)
+                    Picker("Method", selection: $entry.method) {
+                        ForEach(ConsumptionMethod.allCases) { m in
+                            Text(m.rawValue).tag(m)
+                        }
+                    }
+                    TextField("Amount", text: $entry.amountText)
+                }
+                Section("How you felt") {
+                    Stepper("Mood before: \(entry.moodBefore)/5", value: $entry.moodBefore, in: 1...5)
+                    Stepper("Mood after: \(entry.moodAfter)/5", value: $entry.moodAfter, in: 1...5)
+                    EffectTagsEditor(entry: entry)
+                }
+                Section("Notes") {
+                    TextEditor(text: $entry.notes)
+                        .frame(minHeight: 100)
+                }
+                Section {
+                    Button("Delete Entry", role: .destructive) {
+                        showingDeleteConfirmation = true
                     }
                 }
-                TextField("Strain / species", text: $entry.itemName)
-                Picker("Method", selection: $entry.method) {
-                    ForEach(ConsumptionMethod.allCases) { m in
-                        Text(m.rawValue).tag(m)
-                    }
-                }
-                TextField("Amount", text: $entry.amountText)
             }
-            Section("How you felt") {
-                Stepper("Mood before: \(entry.moodBefore)/5", value: $entry.moodBefore, in: 1...5)
-                Stepper("Mood after: \(entry.moodAfter)/5", value: $entry.moodAfter, in: 1...5)
-                EffectTagsEditor(entry: entry)
-            }
-            Section("Notes") {
-                TextEditor(text: $entry.notes)
-                    .frame(minHeight: 100)
-            }
-            Section {
-                Button("Delete Entry", role: .destructive) {
-                    showingDeleteConfirmation = true
-                }
-            }
+            .scrollContentBackground(.hidden)
         }
         .navigationTitle(entry.itemName.isEmpty ? entry.category.rawValue : entry.itemName)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarColorScheme(.dark, for: .navigationBar)
         .confirmationDialog(
             "Delete this entry?",
             isPresented: $showingDeleteConfirmation,
