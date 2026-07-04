@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import WidgetKit
 
 struct JournalListView: View {
     @Environment(\.modelContext) private var modelContext
@@ -70,6 +71,31 @@ struct JournalListView: View {
                 Text("This can't be undone.")
             }
         }
+        .onReceive(NotificationCenter.default.publisher(for: .openAddEntry)) { _ in
+            showingAddEntry = true
+        }
+        .onChange(of: entries) {
+            updateWidgetSnapshot()
+        }
+        .onAppear {
+            updateWidgetSnapshot()
+        }
+    }
+
+    private func updateWidgetSnapshot() {
+        let named = entries.filter { !$0.itemName.trimmingCharacters(in: .whitespaces).isEmpty }
+        let mostLogged = Dictionary(grouping: named, by: { $0.itemName })
+            .map { (name: $0.key, count: $0.value.count) }
+            .max { $0.count < $1.count }
+
+        JournalWidgetSnapshot(
+            totalEntries: entries.count,
+            mostLoggedName: mostLogged?.name,
+            mostLoggedCount: mostLogged?.count ?? 0,
+            lastEntryDate: entries.first?.date
+        ).save()
+
+        WidgetCenter.shared.reloadAllTimelines()
     }
 }
 

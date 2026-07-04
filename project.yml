@@ -9,12 +9,21 @@ targets:
     platform: iOS
     sources:
       - path: StrainJournal
+      - path: Shared
     info:
       path: StrainJournal/Info.plist
       properties:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
+        CFBundleURLTypes:
+          - CFBundleURLSchemes:
+              - strainjournal
+    entitlements:
+      path: StrainJournal/StrainJournal.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.yourname.strainjournal
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.yourname.strainjournal
@@ -24,6 +33,33 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    dependencies:
+      - target: StrainJournalWidgetExtension
+        embed: true
+  StrainJournalWidgetExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: StrainJournalWidget
+      - path: Shared
+    info:
+      path: StrainJournalWidget/Info.plist
+      properties:
+        CFBundleDisplayName: StrainJournal Widget
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: StrainJournalWidget/StrainJournalWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.yourname.strainjournal
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yourname.strainjournal.widget
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: M3H3896R6X
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
   StrainJournalTests:
     type: bundle.unit-test
     platform: iOS
@@ -40,6 +76,7 @@ schemes:
     build:
       targets:
         StrainJournal: all
+        StrainJournalWidgetExtension: all
         StrainJournalTests: [test]
     test:
       targets:
