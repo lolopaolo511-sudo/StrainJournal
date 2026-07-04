@@ -51,7 +51,7 @@ struct AddEntryView: View {
                 .scrollContentBackground(.hidden)
             }
             .navigationTitle("New Entry")
-            .toolbarColorScheme(.dark, for: .navigationBar)
+            .themedNavigationBar()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
@@ -82,7 +82,10 @@ struct AddEntryView: View {
 
 struct TagFlowPicker: View {
     @Binding var selectedTags: Set<String>
+    @AppStorage(AppTheme.storageKey) private var themeRaw = AppTheme.stone.rawValue
     let columns = [GridItem(.adaptive(minimum: 90))]
+
+    private var theme: AppTheme { AppTheme(rawValue: themeRaw) ?? .stone }
 
     var body: some View {
         LazyVGrid(columns: columns, alignment: .leading, spacing: 8) {
@@ -95,7 +98,7 @@ struct TagFlowPicker: View {
                         .font(.footnote)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 6)
-                        .background(isSelected ? Color.accentColor : Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 10))
+                        .background(isSelected ? theme.accentColor : Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 10))
                         .foregroundStyle(isSelected ? .white : .primary)
                 }
                 .buttonStyle(.plain)

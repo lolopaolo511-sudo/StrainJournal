@@ -48,7 +48,7 @@ struct EntryDetailView: View {
         }
         .navigationTitle(entry.itemName.isEmpty ? entry.category.rawValue : entry.itemName)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarColorScheme(.dark, for: .navigationBar)
+        .themedNavigationBar()
         .confirmationDialog(
             "Delete this entry?",
             isPresented: $showingDeleteConfirmation,
@@ -67,7 +67,10 @@ struct EntryDetailView: View {
 
 struct EffectTagsEditor: View {
     @Bindable var entry: JournalEntry
+    @AppStorage(AppTheme.storageKey) private var themeRaw = AppTheme.stone.rawValue
     let columns = [GridItem(.adaptive(minimum: 90))]
+
+    private var theme: AppTheme { AppTheme(rawValue: themeRaw) ?? .stone }
 
     var body: some View {
         LazyVGrid(columns: columns, alignment: .leading, spacing: 8) {
@@ -84,7 +87,7 @@ struct EffectTagsEditor: View {
                         .font(.footnote)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 6)
-                        .background(isSelected ? Color.accentColor : Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 10))
+                        .background(isSelected ? theme.accentColor : Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 10))
                         .foregroundStyle(isSelected ? .white : .primary)
                 }
                 .buttonStyle(.plain)

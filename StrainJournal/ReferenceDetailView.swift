@@ -59,6 +59,6 @@ struct ReferenceDetailView: View {
         }
         .navigationTitle(item.name)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarColorScheme(.dark, for: .navigationBar)
+        .themedNavigationBar()
     }
 }

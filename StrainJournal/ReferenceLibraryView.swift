@@ -60,7 +60,7 @@ struct ReferenceLibraryView: View {
             }
             .searchable(text: $searchText, prompt: "Search strains & species")
             .navigationTitle("Reference")
-            .toolbarColorScheme(.dark, for: .navigationBar)
+            .themedNavigationBar()
             .navigationDestination(for: ReferenceItem.self) { item in
                 ReferenceDetailView(item: item)
             }

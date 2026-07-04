@@ -47,7 +47,7 @@ struct JournalListView: View {
                 }
             }
             .navigationTitle("Journal")
-            .toolbarColorScheme(.dark, for: .navigationBar)
+            .themedNavigationBar()
             .navigationDestination(for: JournalEntry.self) { entry in
                 EntryDetailView(entry: entry)
             }

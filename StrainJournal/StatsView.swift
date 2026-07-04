@@ -124,7 +124,7 @@ struct StatsView: View {
                 .scrollContentBackground(.hidden)
             }
             .navigationTitle("Insights")
-            .toolbarColorScheme(.dark, for: .navigationBar)
+            .themedNavigationBar()
         }
     }
 }

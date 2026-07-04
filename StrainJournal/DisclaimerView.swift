@@ -2,6 +2,9 @@ import SwiftUI
 
 struct DisclaimerView: View {
     var onAcknowledge: () -> Void
+    @AppStorage(AppTheme.storageKey) private var themeRaw = AppTheme.stone.rawValue
+
+    private var theme: AppTheme { AppTheme(rawValue: themeRaw) ?? .stone }
 
     var body: some View {
         NavigationStack {
@@ -11,8 +14,8 @@ struct DisclaimerView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
                         Text("Before you start")
-                            .font(.groovy(26))
-                            .foregroundStyle(.white)
+                            .font(.groovy(26, design: theme.fontDesign))
+                            .foregroundStyle(theme.titleColor)
                             .padding(.horizontal, 4)
 
                         GroovyCard {
@@ -34,7 +37,7 @@ struct DisclaimerView: View {
                 }
             }
             .navigationTitle("Welcome")
-            .toolbarColorScheme(.dark, for: .navigationBar)
+            .themedNavigationBar()
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("I understand") { onAcknowledge() }

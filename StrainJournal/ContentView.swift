@@ -6,8 +6,11 @@ extension Notification.Name {
 
 struct ContentView: View {
     @AppStorage("hasSeenDisclaimer") private var hasSeenDisclaimer = false
+    @AppStorage(AppTheme.storageKey) private var themeRaw = AppTheme.stone.rawValue
     @State private var showDisclaimer = false
     @State private var selectedTab = 0
+
+    private var theme: AppTheme { AppTheme(rawValue: themeRaw) ?? .stone }
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -22,8 +25,13 @@ struct ContentView: View {
             StatsView()
                 .tabItem { Label("Insights", systemImage: "chart.bar.fill") }
                 .tag(2)
+
+            SettingsView()
+                .tabItem { Label("Settings", systemImage: "gearshape.fill") }
+                .tag(3)
         }
-        .fontDesign(.rounded)
+        .tint(theme.accentColor)
+        .fontDesign(theme.fontDesign)
         .onAppear {
             if !hasSeenDisclaimer { showDisclaimer = true }
         }
